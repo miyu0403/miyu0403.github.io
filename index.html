@@ -9,15 +9,22 @@
     <meta property="og:title" content="Yu Mi | Zhejiang University">
     <meta property="og:description" content="Research on trustworthy language and multimodal models, multimodal RAG, and agentic reinforcement learning.">
     <title>Yu Mi | Zhejiang University</title>
-    <link rel="icon" href="assets/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="icon" href="assets/favicon.ico?v=3" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+    <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      try {
+        if (localStorage.getItem('yu-mi-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
     <link rel="stylesheet" href="styles.css">
+    <script src="homepage.js" defer></script>
     <script src="navigation.js" defer></script>
     <script src="figure-preview.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -28,216 +35,240 @@
       <symbol id="icon-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8M8 16h8"/></symbol>
       <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></symbol>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 5V4q0-2-2-2H4Q2 2 2 4v11q0 2 2 2h1"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+      <symbol id="icon-alpha" viewBox="0 0 24 24"><path stroke-width="2.4" d="M21 5C16 15 12 19 7 19-1 19 3 5 9 5c8 0 5 14 12 14"/></symbol>
+      <symbol id="icon-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
     </svg>
-
     <header class="site-header">
+      <a class="brand" href="#top" aria-label="Yu Mi, back to top">
+        <img src="assets/apple-touch-icon.png?v=3" width="46" height="46" alt="">
+      </a>
       <nav class="top-nav" aria-label="On this page">
         <a href="#about" aria-current="location">About</a>
         <a href="#news">News</a>
-        <a href="#publications">Publications</a>
+        <a href="#publications">Research</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#honors">Honors</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg>
+      </button>
     </header>
 
-    <div class="page-layout">
-      <aside class="profile" aria-label="Personal information">
-        <button class="avatar" type="button" aria-label="Yu Mi’s avatar. At Marina Bay Sands, Singapore.">
-          <span class="avatar-inner">
-            <span class="avatar-front"><img src="assets/images/touxiang.png" width="1254" height="1254" alt="" decoding="async" fetchpriority="high"></span>
-            <span class="avatar-back" aria-hidden="true"><span>At Marina Bay Sands, Singapore</span></span>
-          </span>
-        </button>
-        <h1>Yu Mi <span lang="zh-Hans">密语</span></h1>
-        <p class="position">Master’s Student</p>
-        <p class="affiliation">Zhejiang University</p>
-        <p class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Hangzhou, China</p>
-        <a class="email" href="mailto:miyu04@zju.edu.cn"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>miyu04@zju.edu.cn</a>
+    <main id="main">
+      <section id="about" aria-labelledby="about-title">
+        <h1 id="about-title">Yu Mi <span lang="zh-Hans">密语</span></h1>
+        <div class="profile">
+          <div class="portrait">
+            <button class="avatar" type="button" aria-label="Photo location" aria-pressed="false">
+              <img src="assets/images/touxiang.png" width="1254" height="1254" alt="Yu Mi at Marina Bay Sands, Singapore" fetchpriority="high">
+              <span class="photo-location">Marina Bay Sands<br>Singapore</span>
+            </button>
+            <ul class="profile-links" aria-label="Contact and profiles">
+              <li><a href="mailto:miyu04@zju.edu.cn" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg></a></li>
+              <li><a href="https://scholar.google.com/citations?user=WNUBh34AAAAJ" aria-label="Google Scholar"><svg class="icon" aria-hidden="true"><use href="#icon-scholar"/></svg></a></li>
+              <li><a href="https://github.com/miyu0403" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg></a></li>
+              <li><a href="https://www.xiaohongshu.com/user/profile/64b893210000000014039dfa" aria-label="Xiaohongshu"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg></a></li>
+              <li><a href="https://www.alphaxiv.org/@yu-mi" aria-label="alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-alpha"/></svg></a></li>
+            </ul>
+          </div>
+          <div class="email-line">
+            <a href="mailto:miyu04@zju.edu.cn">miyu04@zju.edu.cn</a>
+            <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+            <span role="status"></span>
+          </div>
+          <p class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Hangzhou, China</p>
+        </div>
+        <div class="bio">
+          <p>I’m a master’s student at <a href="https://www.zju.edu.cn/"><svg class="seal" viewBox="63 40 186 184" aria-hidden="true"><image href="assets/images/zju.png" width="318" height="253"/></svg>Zhejiang University</a>, studying Computer Science and Technology under the supervision of <a href="https://scholar.google.com/citations?user=a4IuTngAAAAJ">Zhixuan Chu</a>. I earned my bachelor’s degree in Cyber Science and Technology from <a href="https://www.sdu.edu.cn/"><img class="seal" src="assets/images/sdu.svg" width="17" height="17" alt="">Shandong University</a>.</p>
+          <p>My research focuses on <strong>trustworthy language and multimodal models</strong>, including hallucination detection and mitigation, multimodal retrieval-augmented generation, and agentic reinforcement learning.</p>
+          <p>Interested in collaborating? <a href="mailto:miyu04@zju.edu.cn">Get in touch<svg class="icon inline-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a></p>
+        </div>
+      </section>
 
-        <ul class="profile-links" aria-label="Academic profiles and resources">
-          <li><a href="https://scholar.google.com/citations?user=WNUBh34AAAAJ"><svg class="icon" aria-hidden="true"><use href="#icon-scholar"/></svg>Google Scholar</a></li>
-          <li><a href="https://github.com/miyu0403"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a></li>
-          <li><a href="https://www.xiaohongshu.com/user/profile/64b893210000000014039dfa"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>Xiaohongshu</a></li>
-          <li><a href="https://www.alphaxiv.org/@yu-mi"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>alphaXiv</a></li>
+      <section id="news" aria-labelledby="news-title">
+        <h2 id="news-title">News</h2>
+        <ul class="news-list">
+          <li class="news-item">
+            <time class="news-date" datetime="2026-12">Dec. 2026</time>
+            <span aria-hidden="true">📚</span>
+            <p>We released <a class="news-paper" href="https://www.preprints.org/manuscript/202612.0462">From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM</a><span class="news-links"><a href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a><a href="https://organizational-intelligence.github.io/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></span></p>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-11">Nov. 2026</time>
+            <span aria-hidden="true">🎉</span>
+            <p>I joined <strong><svg class="news-logo" viewBox="0 0 420 266" width="22" height="14" aria-hidden="true"><image href="assets/images/alibaba.png" width="2072" height="266"/></svg>Alibaba Security AGI Lab</strong> as a research intern.</p>
+          </li>
         </ul>
-      </aside>
+      </section>
 
-      <main id="main">
-        <section id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About Me</h2>
-          <p>Hi 👋, I am a master’s student in <strong>Computer Science and Technology</strong> at <a href="https://www.zju.edu.cn/">Zhejiang University</a>, advised by <a href="https://scholar.google.com/citations?user=a4IuTngAAAAJ">Zhixuan Chu</a>. Previously, I received my bachelor’s degree in Cyber Science and Technology from <a href="https://www.sdu.edu.cn/">Shandong University</a>.</p>
-          <p>My research focuses on <strong class="research-highlight">Trustworthy (M)LLMs</strong>, including hallucination detection and mitigation, multimodal retrieval-augmented generation, and agentic reinforcement learning.</p>
-          <p class="collaboration">I am open to research collaborations. Feel free to <a href="mailto:miyu04@zju.edu.cn">get in touch<svg class="icon inline-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>!</p>
-        </section>
+      <section id="publications" aria-labelledby="publications-title">
+        <div class="section-heading"><h2 id="publications-title">Publications</h2><a class="section-link" href="https://scholar.google.com/citations?user=WNUBh34AAAAJ"><svg class="icon" aria-hidden="true"><use href="#icon-scholar"/></svg> Google Scholar<svg class="icon inline-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+        <div id="interests" class="paper-filters" role="group" aria-label="Filter publications by research interest" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="trust" data-detail="Hallucination detection, mitigation &amp; safety alignment" aria-pressed="false">Trustworthy LLMs</button>
+          <button type="button" data-filter="multi" data-detail="Audio-visual reasoning &amp; document understanding" aria-pressed="false">Multimodal</button>
+          <button type="button" data-filter="rag" data-detail="Retrieval-augmented generation" aria-pressed="false">RAG</button>
+          <button type="button" data-filter="agents" data-detail="Self-distillation &amp; long-horizon agents" aria-pressed="false">Agentic RL</button>
+          <button type="button" data-filter="survey" aria-pressed="false">Surveys</button>
+        </div>
+        <p class="filter-summary" role="status"></p>
+        <div class="publication-list">
+          <article class="publication" data-topics="survey" aria-labelledby="organizational-intelligence-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge Organizational Intelligence survey figure"><img src="assets/images/organizational-intelligence.png" data-full-src="assets/images/organizational-intelligence-large.png" width="640" height="298" alt="Organizational Intelligence survey framework covering organizational context grounding, organizational modeling, organizational work patterns, and organizational evolution." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="organizational-intelligence-title"><a href="https://www.preprints.org/manuscript/202612.0462">From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM</a></h3>
+              <p class="authors">Xuekun Zhang<sup>†</sup>, <strong>Yu Mi<sup>†</sup></strong>, Yan Wang, et al. <span class="author-note"><sup>†</sup> Co-first authors</span></p>
+              <ul class="paper-links" aria-label="Organizational Intelligence survey resources">
+                <li><a href="https://www.preprints.org/manuscript/202612.0462" aria-label="PDF: read Organizational Intelligence survey on Preprints"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+                <li><a href="https://organizational-intelligence.github.io/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></li>
+                <li><a href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
+              </ul>
+            </div>
+          </article>
 
-        <section id="interests" aria-labelledby="interests-title">
-          <h2 id="interests-title">Research Interests</h2>
-          <ul class="interest-list">
-            <li><strong>Trustworthy LLMs</strong><span>Hallucination detection, mitigation &amp; safety alignment</span></li>
-            <li><strong>Multimodal Models &amp; RAG</strong><span>Audio-visual reasoning &amp; document understanding</span></li>
-            <li><strong>Agentic Reinforcement Learning</strong><span>Self-distillation &amp; long-horizon agents</span></li>
-          </ul>
-        </section>
+          <article class="publication" data-topics="trust multi" aria-labelledby="live-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge LIVE figure"><img src="assets/images/live.png" data-full-src="assets/images/live-large.png" width="640" height="241" alt="LIVE construction pipeline: scenario-level image curation, task-specific MHI item mining, and MHI item-embedded question generation." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="live-title"><a href="https://www.alphaxiv.org/abs/2611.35892">LIVE: An LLM-assisted Multi-Image Visual Hallucination Evaluation Benchmark</a></h3>
+              <p class="authors">Yitong Qiao, Licheng Pan, <strong>Yu Mi</strong>, et al.</p>
+              <ul class="paper-links" aria-label="LIVE resources">
+                <li><a href="https://www.alphaxiv.org/abs/2611.35892" aria-label="PDF: read LIVE on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+                <li><a href="https://github.com/Master-PLC/LIVE"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
+              </ul>
+            </div>
+          </article>
 
-        <section id="news" aria-labelledby="news-title">
-          <h2 id="news-title">News</h2>
-          <ul class="news-list">
-            <li class="news-item">
-              <p><time class="news-date" datetime="2026-12">2026.12</time> <strong class="news-release"><span aria-hidden="true">🎉</span> Released</strong> <a class="news-paper" href="https://www.preprints.org/manuscript/202612.0462">From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM</a><span class="news-links"><a href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a><a href="https://organizational-intelligence.github.io/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></span></p>
-            </li>
-          </ul>
-        </section>
+          <article class="publication" data-topics="trust multi" aria-labelledby="care-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge CaRe figure"><img src="assets/images/care.png" data-full-src="assets/images/care-large.png" width="640" height="228" alt="CaRe framework: conflict-aware counterfactual probing and residual intervention for modality misrouting." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="care-title"><a href="https://www.alphaxiv.org/abs/2610.18141">Mitigating Cross-Modal Hallucinations by Correcting Modality Misrouting in Omnimodal LLMs</a></h3>
+              <p class="authors"><strong>Yu Mi</strong>, Licheng Pan, Jiayi Zhu, et al.</p>
+              <ul class="paper-links" aria-label="CaRe resources">
+                <li><a href="https://www.alphaxiv.org/abs/2610.18141" aria-label="PDF: read CaRe on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+              </ul>
+            </div>
+          </article>
 
-        <section id="publications" aria-labelledby="publications-title">
-          <div class="section-heading"><h2 id="publications-title">Selected Publications</h2><a class="section-link" href="https://scholar.google.com/citations?user=WNUBh34AAAAJ">Google Scholar<svg class="icon inline-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
-          <div class="publication-list">
-            <article class="publication" aria-labelledby="organizational-intelligence-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge Organizational Intelligence survey figure"><img src="assets/images/organizational-intelligence.png" data-full-src="assets/images/organizational-intelligence-large.png" width="640" height="298" alt="Organizational Intelligence survey framework covering organizational context grounding, organizational modeling, organizational work patterns, and organizational evolution." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="organizational-intelligence-title"><a href="https://www.preprints.org/manuscript/202612.0462">From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM</a></h3>
-                <p class="authors">Xuekun Zhang, <strong>Yu Mi</strong>, Yan Wang, et al.</p>
-                <ul class="paper-links" aria-label="Organizational Intelligence survey resources">
-                  <li><a href="https://www.preprints.org/manuscript/202612.0462" aria-label="PDF: read Organizational Intelligence survey on Preprints"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                  <li><a href="https://organizational-intelligence.github.io/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></li>
-                  <li><a href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
-                </ul>
-              </div>
-            </article>
+          <article class="publication" data-topics="agents" aria-labelledby="scope-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge SCOPE figure"><img src="assets/images/scope.png" data-full-src="assets/images/scope-large.png" width="640" height="304" alt="SCOPE framework for learning error localization and selectively distilling corrections at critical steps." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="scope-title"><a href="https://www.alphaxiv.org/abs/2610.38391">SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning</a></h3>
+              <p class="authors">Qirui Liu, Wei Cao, <strong>Yu Mi</strong>, et al.</p>
+              <ul class="paper-links" aria-label="SCOPE resources">
+                <li><a href="https://www.alphaxiv.org/abs/2610.38391" aria-label="PDF: read SCOPE on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+                <li><a href="https://neuqrui.github.io/SCOPE-page/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></li>
+                <li><a href="https://github.com/neuqrui/SCOPE"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
+              </ul>
+            </div>
+          </article>
 
-            <article class="publication" aria-labelledby="live-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge LIVE figure"><img src="assets/images/live.png" data-full-src="assets/images/live-large.png" width="640" height="241" alt="LIVE construction pipeline: scenario-level image curation, task-specific MHI item mining, and MHI item-embedded question generation." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="live-title"><a href="https://www.alphaxiv.org/abs/2611.35892">LIVE: An LLM-assisted Multi-Image Visual Hallucination Evaluation Benchmark</a></h3>
-                <p class="authors">Yitong Qiao, Licheng Pan, <strong>Yu Mi</strong>, et al.</p>
-                <ul class="paper-links" aria-label="LIVE resources">
-                  <li><a href="https://www.alphaxiv.org/abs/2611.35892" aria-label="PDF: read LIVE on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                  <li><a href="https://github.com/Master-PLC/LIVE"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
-                </ul>
-              </div>
-            </article>
+          <article class="publication" data-topics="multi rag" aria-labelledby="lfrag-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge LFRAG figure"><img src="assets/images/lfrag.png" data-full-src="assets/images/lfrag-large.png" width="640" height="206" alt="LFRAG framework for layout-aware block-level retrieval and multimodal document question answering." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="lfrag-title"><a href="https://www.alphaxiv.org/abs/2605.22829">LFRAG: Layout-oriented Fine-grained Retrieval-Augmented Generation on Multimodal Document Understanding</a></h3>
+              <p class="authors">Yifan Zhu, <strong>Yu Mi</strong>, Yue Lu, Yanchu Guan, Zhixuan Chu</p>
+              <ul class="paper-links" aria-label="LFRAG resources">
+                <li><a href="https://www.alphaxiv.org/abs/2605.22829" aria-label="PDF: read LFRAG on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+                <li><a href="https://github.com/miyu0403/LFRAG"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
+              </ul>
+            </div>
+          </article>
 
-            <article class="publication" aria-labelledby="care-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge CaRe figure"><img src="assets/images/care.png" data-full-src="assets/images/care-large.png" width="640" height="228" alt="CaRe framework: conflict-aware counterfactual probing and residual intervention for modality misrouting." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="care-title"><a href="https://www.alphaxiv.org/abs/2610.18141">Mitigating Cross-Modal Hallucinations by Correcting Modality Misrouting in Omnimodal LLMs</a></h3>
-                <p class="authors"><strong>Yu Mi</strong>, Licheng Pan, Jiayi Zhu, et al.</p>
-                <ul class="paper-links" aria-label="CaRe resources">
-                  <li><a href="https://www.alphaxiv.org/abs/2610.18141" aria-label="PDF: read CaRe on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                </ul>
-              </div>
-            </article>
+          <article class="publication" data-topics="trust" aria-labelledby="lsc-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge LSC figure"><img src="assets/images/lsc.png" data-full-src="assets/images/lsc-large.png" width="640" height="478" alt="Algorithm 1 from the LSC paper: reconstruct words, average adjacent-word confidence, and select the least confident span." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="lsc-title"><a href="https://www.alphaxiv.org/abs/2601.19918">Lowest Span Confidence: Zero-Shot Hallucination Detection from a Single LLM Response</a></h3>
+              <p class="authors">Yitong Qiao, Licheng Pan, <strong>Yu Mi</strong>, Lei Liu, et al.</p>
+              <ul class="paper-links" aria-label="LSC resources">
+                <li><a href="https://www.alphaxiv.org/abs/2601.19918" aria-label="PDF: read LSC on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+              </ul>
+            </div>
+          </article>
 
-            <article class="publication" aria-labelledby="scope-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge SCOPE figure"><img src="assets/images/scope.png" data-full-src="assets/images/scope-large.png" width="640" height="304" alt="SCOPE framework for learning error localization and selectively distilling corrections at critical steps." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="scope-title"><a href="https://www.alphaxiv.org/abs/2610.38391">SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning</a></h3>
-                <p class="authors">Qirui Liu, Wei Cao, <strong>Yu Mi</strong>, et al.</p>
-                <ul class="paper-links" aria-label="SCOPE resources">
-                  <li><a href="https://www.alphaxiv.org/abs/2610.38391" aria-label="PDF: read SCOPE on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                  <li><a href="https://neuqrui.github.io/SCOPE-page/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></li>
-                  <li><a href="https://github.com/neuqrui/SCOPE"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
-                </ul>
-              </div>
-            </article>
+          <article class="publication" data-topics="trust agents" aria-labelledby="eopsa-title">
+            <button class="paper-figure" type="button" aria-label="Enlarge EOPSA figure"><img src="assets/images/eopsa.png" data-full-src="assets/images/eopsa-large.png" width="640" height="262" alt="EOPSA framework with adaptive rollout scheduling and selective distillation of safety-critical tokens." loading="lazy" decoding="async"></button>
+            <div class="paper-content">
+              <h3 id="eopsa-title"><a href="https://www.alphaxiv.org/abs/2609.34519">EOPSA: Efficient On-Policy Self-Distilled Safety Alignment</a></h3>
+              <p class="authors">Qirui Liu, Yichen Sun, Yan Wang, <strong>Yu Mi</strong>, et al.</p>
+              <ul class="paper-links" aria-label="EOPSA resources">
+                <li><a href="https://www.alphaxiv.org/abs/2609.34519" aria-label="PDF: read EOPSA on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
+                <li><a href="https://neuqrui.github.io/EOPSA-page/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></li>
+                <li><a href="https://github.com/neuqrui/EOPSA"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
 
-            <article class="publication" aria-labelledby="lfrag-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge LFRAG figure"><img src="assets/images/lfrag.png" data-full-src="assets/images/lfrag-large.png" width="640" height="206" alt="LFRAG framework for layout-aware block-level retrieval and multimodal document question answering." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="lfrag-title"><a href="https://www.alphaxiv.org/abs/2605.22829">LFRAG: Layout-oriented Fine-grained Retrieval-Augmented Generation on Multimodal Document Understanding</a></h3>
-                <p class="authors">Yifan Zhu, <strong>Yu Mi</strong>, Yue Lu, Yanchu Guan, Zhixuan Chu</p>
-                <ul class="paper-links" aria-label="LFRAG resources">
-                  <li><a href="https://www.alphaxiv.org/abs/2605.22829" aria-label="PDF: read LFRAG on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                  <li><a href="https://github.com/miyu0403/LFRAG"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
-                </ul>
-              </div>
-            </article>
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Research Experience</h2>
+        <div class="timeline">
+          <article class="timeline-entry experience-entry">
+            <svg class="experience-logo" viewBox="0 0 420 266" width="48" height="48" role="img" aria-label="Alibaba logo"><image href="assets/images/alibaba.png" width="2072" height="266"/></svg>
+            <div>
+              <div class="entry-heading"><h3>Alibaba</h3><p class="date">Nov. 2026 – Present</p></div>
+              <p class="entry-role">Research Intern · Alibaba Security AGI Lab</p>
+            </div>
+          </article>
+          <article class="timeline-entry experience-entry">
+            <img class="experience-logo" src="assets/images/ant.svg" width="48" height="48" alt="Ant Group logo" loading="lazy" decoding="async">
+            <div>
+              <div class="entry-heading"><h3>Ant Group</h3><p class="date">Jun. 2026 – Oct. 2026</p></div>
+              <p class="entry-role">Research Intern · Multimodal LLMs</p>
+            </div>
+          </article>
+          <article class="timeline-entry experience-entry">
+            <svg class="experience-logo" viewBox="280 230 700 830" width="48" height="48" role="img" aria-label="Blockchain and Data Security Research Institute logo"><image href="assets/images/hzbcds-shield.png" width="1254" height="1254"/></svg>
+            <div>
+              <div class="entry-heading"><h3>Blockchain and Data Security Research Institute</h3><p class="date">Jul. 2025 – Jun. 2026</p></div>
+              <p class="entry-role">Hangzhou High-tech Zone (Binjiang) · AI Agent Algorithm R&amp;D</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-            <article class="publication" aria-labelledby="lsc-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge LSC figure"><img src="assets/images/lsc.png" data-full-src="assets/images/lsc-large.png" width="640" height="478" alt="Algorithm 1 from the LSC paper: reconstruct words, average adjacent-word confidence, and select the least confident span." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="lsc-title"><a href="https://www.alphaxiv.org/abs/2601.19918">Lowest Span Confidence: Zero-Shot Hallucination Detection from a Single LLM Response</a></h3>
-                <p class="authors">Yitong Qiao, Licheng Pan, <strong>Yu Mi</strong>, Lei Liu, et al.</p>
-                <ul class="paper-links" aria-label="LSC resources">
-                  <li><a href="https://www.alphaxiv.org/abs/2601.19918" aria-label="PDF: read LSC on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                </ul>
-              </div>
-            </article>
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="timeline education-list">
+          <article class="timeline-entry education-entry">
+            <svg class="education-logo" viewBox="63 40 186 184" width="48" height="48" role="img" aria-label="Zhejiang University logo"><image href="assets/images/zju.png" width="318" height="253"/></svg>
+            <div class="education-content">
+              <div class="entry-heading"><h3>Zhejiang University</h3><p class="date">2026 – Present</p></div>
+              <p>Master’s student in Cyberspace Security</p>
+              <p class="entry-detail">College of Computer Science and Technology</p>
+            </div>
+          </article>
+          <article class="timeline-entry education-entry">
+            <img class="education-logo" src="assets/images/sdu.svg" width="48" height="48" alt="Shandong University logo" loading="lazy" decoding="async">
+            <div class="education-content">
+              <div class="entry-heading"><h3>Shandong University</h3><p class="date">2022 – 2026</p></div>
+              <p>Bachelor’s degree in Cyberspace Security</p>
+              <p class="entry-detail">School of Cyber Science and Technology</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-            <article class="publication" aria-labelledby="eopsa-title">
-              <button class="paper-figure" type="button" aria-label="Enlarge EOPSA figure"><img src="assets/images/eopsa.png" data-full-src="assets/images/eopsa-large.png" width="640" height="262" alt="EOPSA framework with adaptive rollout scheduling and selective distillation of safety-critical tokens." loading="lazy" decoding="async"></button>
-              <div class="paper-content">
-                <h3 id="eopsa-title"><a href="https://www.alphaxiv.org/abs/2609.34519">EOPSA: Efficient On-Policy Self-Distilled Safety Alignment</a></h3>
-                <p class="authors">Qirui Liu, Yichen Sun, Yan Wang, <strong>Yu Mi</strong>, et al.</p>
-                <ul class="paper-links" aria-label="EOPSA resources">
-                  <li><a href="https://www.alphaxiv.org/abs/2609.34519" aria-label="PDF: read EOPSA on alphaXiv"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>PDF</a></li>
-                  <li><a href="https://neuqrui.github.io/EOPSA-page/"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>Project Page</a></li>
-                  <li><a href="https://github.com/neuqrui/EOPSA"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Code</a></li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </section>
+      <section id="honors" aria-labelledby="honors-title">
+        <h2 id="honors-title">Selected Honors</h2>
+        <ul class="honors-list">
+          <li><strong>National First Prize</strong>, 18th CISCN</li>
+          <li><strong>First-Class Outstanding Student Award</strong>, Shandong University <span class="honor-date">2024–2025</span></li>
+          <li><strong>Triple A Student</strong>, Shandong University <span class="honor-date">2024–2025</span></li>
+        </ul>
+      </section>
+    </main>
 
-        <section id="experience" aria-labelledby="experience-title">
-          <h2 id="experience-title">Research Experience</h2>
-          <div class="timeline">
-            <article class="timeline-entry experience-entry">
-              <svg class="experience-logo" viewBox="0 0 420 266" width="48" height="48" role="img" aria-label="Alibaba logo"><image href="assets/images/alibaba.png" width="2072" height="266"/></svg>
-              <div>
-                <div class="entry-heading"><h3>Alibaba</h3><p class="date">Nov. 2026 – Present</p></div>
-                <p class="entry-role">Research Intern · Alibaba Security AGI Lab</p>
-              </div>
-            </article>
-            <article class="timeline-entry experience-entry">
-              <img class="experience-logo" src="assets/images/ant.svg" width="48" height="48" alt="Ant Group logo" loading="lazy" decoding="async">
-              <div>
-                <div class="entry-heading"><h3>Ant Group</h3><p class="date">Jun. 2026 – Oct. 2026</p></div>
-                <p class="entry-role">Research Intern · Multimodal LLMs</p>
-              </div>
-            </article>
-            <article class="timeline-entry experience-entry">
-              <svg class="experience-logo" viewBox="280 230 700 830" width="48" height="48" role="img" aria-label="Blockchain and Data Security Research Institute logo"><image href="assets/images/hzbcds-shield.png" width="1254" height="1254"/></svg>
-              <div>
-                <div class="entry-heading"><h3>Blockchain and Data Security Research Institute</h3><p class="date">Jul. 2025 – Jun. 2026</p></div>
-                <p class="entry-role">Hangzhou High-tech Zone (Binjiang) · AI Agent Algorithm R&amp;D</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Education</h2>
-          <div class="timeline education-list">
-            <article class="timeline-entry education-entry">
-              <svg class="education-logo" viewBox="63 40 186 184" width="48" height="48" role="img" aria-label="Zhejiang University logo"><image href="assets/images/zju.png" width="318" height="253"/></svg>
-              <div class="education-content">
-                <div class="entry-heading"><h3>Zhejiang University</h3><p class="date">2026 – Present</p></div>
-                <p>Master’s student in Cyberspace Security</p>
-                <p class="entry-detail">College of Computer Science and Technology</p>
-              </div>
-            </article>
-            <article class="timeline-entry education-entry">
-              <img class="education-logo" src="assets/images/sdu.svg" width="48" height="48" alt="Shandong University logo" loading="lazy" decoding="async">
-              <div class="education-content">
-                <div class="entry-heading"><h3>Shandong University</h3><p class="date">2022 – 2026</p></div>
-                <p>Bachelor’s degree in Cyberspace Security</p>
-                <p class="entry-detail">School of Cyber Science and Technology</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="honors" aria-labelledby="honors-title">
-          <h2 id="honors-title">Selected Honors</h2>
-          <ul class="honors-list">
-            <li><strong>National First Prize</strong>, 18th CISCN</li>
-            <li><strong>First-Class Outstanding Student Award</strong>, Shandong University <span class="honor-date">2024–2025</span></li>
-            <li><strong>Triple A Student</strong>, Shandong University <span class="honor-date">2024–2025</span></li>
-          </ul>
-        </section>
-        <footer><p>© 2026 Yu Mi<span aria-hidden="true"> · </span><a href="mailto:miyu04@zju.edu.cn">Let’s connect.</a></p></footer>
-      </main>
-    </div>
+    <footer>
+      <img class="aurora" src="assets/images/aurora.webp" alt="" loading="lazy">
+      <span class="footer-motto">Less is more</span>
+      <p>© 2026 Yu Mi<span>Website created by <img class="openai-icon" src="assets/images/openai.svg" width="16" height="16" alt="OpenAI"> GPT-6.3 Astra</span></p>
+    </footer>
+    <a class="back-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
   </body>
 </html>

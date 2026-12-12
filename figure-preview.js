@@ -9,7 +9,13 @@
 
   const enlarged = document.createElement('img');
   enlarged.decoding = 'async';
-  preview.append(enlarged);
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.className = 'figure-close';
+  dismiss.setAttribute('aria-label', 'Close figure');
+  dismiss.textContent = '×';
+  dismiss.addEventListener('click', close);
+  preview.append(dismiss, enlarged);
   document.body.append(preview);
 
   let opener = null;
