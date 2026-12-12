@@ -107,19 +107,18 @@ body::after {
 /* Introduction */
 main { width: var(--width); margin: 30px auto 0; }
 main section { margin-bottom: 46px; }
-#about { display: grid; grid-template-columns: 252px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 54px; }
+#about { display: grid; grid-template-columns: 216px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 46px; }
 h1 { font-size: 43px; margin-bottom: 12px; }
 h1 span { margin-left: 8px; font: 500 21px "PingFang SC", sans-serif; color: var(--ink); letter-spacing: .06em; vertical-align: .07em; }
 .profile { grid-area: 1 / 1 / 3 / 2; text-align: center; }
-.portrait { position: relative; }
-.avatar { display: block; overflow: hidden; width: 100%; border-radius: 21px; position: relative; }
+.avatar { display: block; overflow: hidden; width: 100%; border-radius: 18px; position: relative; }
 .avatar img { width: 100%; height: auto; transform: scale(1.13); transform-origin: center 32%; transition: transform .5s; }
 .avatar:hover img { transform: scale(1.18); }
-.photo-location { display: grid; place-content: center; position: absolute; inset: 0; padding-bottom: 16%; background: #0b2543a6; color: white; opacity: 0; transition: opacity .25s; }
+.photo-location { display: grid; place-content: center; position: absolute; inset: 0; background: #0b2543a6; color: white; opacity: 0; transition: opacity .25s; }
 .avatar[aria-pressed=true] .photo-location { opacity: 1; }
-.profile-links { position: absolute; inset: auto 12px 12px; padding: 4px; display: flex; justify-content: space-around; border: 1px solid #ffffff70; border-radius: 30px; background: rgb(18 51 81 / 26%); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 3px 12px #0a213426; }
-.profile-links a { display: grid; place-items: center; width: 38px; height: 38px; color: white; position: relative; border-radius: 50%; }
-.profile-links a:hover, .profile-links a:focus-visible { background: #ffffff29; }
+.profile-links { margin-top: 12px; padding: 3px; display: flex; justify-content: space-around; border: 1px solid var(--rule); border-radius: 30px; background: var(--glass); box-shadow: var(--shadow); }
+.profile-links a { display: grid; place-items: center; width: 38px; height: 38px; color: var(--heading); position: relative; border-radius: 50%; }
+.profile-links a:hover, .profile-links a:focus-visible { background: var(--active); color: var(--accent); }
 .profile-links .icon { width: 20px; height: 20px; stroke-width: 1.85; }
 .profile-links a::after, .email-line [role=status]:not(:empty) { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 4px 9px; font-size: 12px; color: var(--page); background: var(--heading); border-radius: 6px; white-space: nowrap; pointer-events: none; }
 .profile-links a:is(:hover,:focus-visible)::after { content: attr(aria-label); }
@@ -128,9 +127,16 @@ h1 span { margin-left: 8px; font: 500 21px "PingFang SC", sans-serif; color: var
 .copy-email { color: var(--muted); width: 24px; height: 26px; }
 .copy-email:hover { color: var(--accent); }
 .location { color: var(--muted); font-size: 13px; }
-.location .icon, .copy-email .icon { width: 14px; height: 14px; }
+.location .icon, .copy-email .icon, .visitor-badge .icon { width: 14px; height: 14px; }
+.visitor-badge { display: flex; align-items: center; gap: 5px; width: fit-content; margin: 9px auto 0; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 20px; color: var(--muted); font-size: 13px; }
+.visitor-badge span { color: var(--accent); font-weight: 550; font-variant-numeric: tabular-nums; }
 .bio { font-size: 16.5px; line-height: 1.62; text-wrap: pretty; }
-.bio p + p { margin-top: 14px; }
+.research-interests { margin-block: 16px; }
+.interest-list { margin-top: 7px; padding-left: 16px; list-style: disc; font-size: 15px; }
+.interest-list li + li { margin-top: 3px; }
+.interest-list li::marker { color: var(--accent); font-size: .8em; }
+.interest-list span { color: var(--muted); font-size: 14px; }
+.interest-list span::before { content: "—"; margin-inline: 3px 6px; }
 .bio a { font-weight: 450; white-space: nowrap; }
 .seal { display: inline-block; width: 17px; height: 17px; margin-right: 4px; vertical-align: -.14em; overflow: hidden; }
 [data-theme=dark] .seal { background: white; border-radius: 50%; }
@@ -211,6 +217,9 @@ footer {
 .footer-motto { text-shadow: 0 2px 18px #03162c; font-size: clamp(35px, 4.5vw, 58px); letter-spacing: -.035em; font-weight: 500; }
 footer p { text-align: center; font-size: 13px; opacity: .8; margin-top: clamp(22px, 3.2vw, 58px); }
 footer p span::before { content: "·"; margin-inline: 8px; }
+footer small { position: absolute; left: clamp(16px, 1.6vw, 32px); bottom: clamp(12px, 1vw, 20px); font-size: 12px; opacity: .8; }
+footer small a { color: inherit; }
+footer small a:focus-visible { outline-color: currentColor; }
 .openai-icon { display: inline-block; margin-inline: 3px; vertical-align: -.25em; filter: brightness(0) invert(1); }
 
 /* Motion */
@@ -222,7 +231,7 @@ footer p span::before { content: "·"; margin-inline: 8px; }
   .arrive { animation: arrive .52s cubic-bezier(.2,.75,.25,1) backwards; }
   .profile.arrive, .news-item.arrive, .paper-filters.arrive { animation-delay: 55ms; }
   .bio p.arrive, .news-item + .news-item.arrive { animation-delay: 110ms; }
-  .bio p:nth-child(2).arrive { animation-delay: 165ms; }
+  .research-interests.arrive { animation-delay: 165ms; }
   .bio p:nth-child(3).arrive { animation-delay: 220ms; }
   .publication.arrive, .timeline-entry.arrive { animation-duration: .38s; }
   .filter-summary:not(:empty) { animation: arrive .28s ease-out; }
@@ -293,9 +302,12 @@ footer p span::before { content: "·"; margin-inline: 8px; }
   .back-top { bottom: 12px; right: 10px; width: 36px; height: 36px; }
 }
 @media (max-width: 830px) {
-  #about { grid-template-columns: 224px 1fr; column-gap: 32px; }
+  footer small { bottom: 6px; line-height: 1.25; }
+  #about { grid-template-columns: 200px 1fr; column-gap: 32px; }
+  .interest-list li + li { margin-top: 7px; }
+  .interest-list span { display: block; line-height: 1.45; }
+  .interest-list span::before { content: none; }
   .top-nav a { padding-inline: 11px; }
-  .profile-links { inset: auto 8px 8px; }
   .paper-filters button { padding-inline: 10px; }
   .publication { grid-template-columns: 25% 1fr; gap: 18px; }
 }
@@ -312,14 +324,11 @@ footer p span::before { content: "·"; margin-inline: 8px; }
   #about { display: flex; flex-direction: column; align-items: center; }
   h1 { font-size: 34px; margin-bottom: 15px; }
   h1 span { font-size: 18px; }
-  .profile { width: min(100%, 274px); }
-  .avatar { width: min(52vw, 210px); margin: auto; border-radius: 17px; }
-  .photo-location { padding-bottom: 0; }
-  .profile-links { position: relative; inset: auto; margin-top: 11px; border-color: var(--rule); background: var(--glass); box-shadow: 0 4px 16px #324e6614; }
-  .profile-links a { color: var(--heading); width: 42px; }
+  .profile { width: min(100%, 238px); }
+  .avatar { width: min(46vw, 176px); margin: auto; border-radius: 16px; }
+  .profile-links a { width: 42px; }
   .email-line { margin-top: 10px; }
   .bio { margin-top: 19px; font-size: 16px; line-height: 1.55; }
-  .bio p + p { margin-top: 11px; }
   h2 { font-size: 26px; margin-bottom: 12px; }
   .news-item { grid-template-columns: auto 1fr; gap: 3px 9px; }
   .news-item p { grid-column: 1 / -1; }

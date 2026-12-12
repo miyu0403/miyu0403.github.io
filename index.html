@@ -29,6 +29,7 @@
     <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
       <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="icon-visitors" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a5 5 0 0 1 4 5"/></symbol>
       <symbol id="icon-scholar" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v6c4 3 8 3 12 0v-6M22 9v8"/></symbol>
       <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 20c-4 1-4-2-6-2m12 4v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.4 3.2 5.4 3.5 5.4 3.5a4.4 4.4 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 10.1c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V22"/></symbol>
       <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v15"/></symbol>
@@ -82,10 +83,22 @@
             <span role="status"></span>
           </div>
           <p class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Hangzhou, China</p>
+          <p class="visitor-badge" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-visitors"/></svg>
+            Visitors <span>—</span>
+          </p>
         </div>
         <div class="bio">
           <p>I’m a master’s student at <a href="https://www.zju.edu.cn/"><svg class="seal" viewBox="63 40 186 184" aria-hidden="true"><image href="assets/images/zju.png" width="318" height="253"/></svg>Zhejiang University</a>, studying Computer Science and Technology under the supervision of <a href="https://scholar.google.com/citations?user=a4IuTngAAAAJ">Prof. Zhixuan Chu</a>. I earned my bachelor’s degree in Cyber Science and Technology from <a href="https://www.sdu.edu.cn/"><img class="seal" src="assets/images/sdu.svg" width="17" height="17" alt="">Shandong University</a>.</p>
-          <p>My research focuses on <strong>trustworthy language and multimodal models</strong>, including hallucination detection and mitigation, multimodal retrieval-augmented generation, and agentic reinforcement learning.</p>
+          <div class="research-interests">
+            <p>My research focuses on four main areas.</p>
+            <ul class="interest-list">
+              <li><strong>Trustworthy LLMs</strong> <span>Hallucination detection, mitigation &amp; safety alignment</span></li>
+              <li><strong>Multimodal Models</strong> <span>Audio-visual reasoning &amp; document understanding</span></li>
+              <li><strong>RAG</strong> <span>Multimodal retrieval-augmented generation</span></li>
+              <li><strong>Agentic Reinforcement Learning</strong> <span>Self-distillation &amp; long-horizon agents</span></li>
+            </ul>
+          </div>
           <p>Interested in collaborating? <a href="mailto:miyu04@zju.edu.cn">Get in touch<svg class="icon inline-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a></p>
         </div>
       </section>
@@ -268,6 +281,7 @@
       <img class="aurora" src="assets/images/aurora.webp" alt="" loading="lazy">
       <span class="footer-motto">Less is more</span>
       <p>© 2026 Yu Mi<span>Website created by <img class="openai-icon" src="assets/images/openai.svg" width="16" height="16" alt="OpenAI"> GPT-6.3 Astra</span></p>
+      <small>Design inspired by <a href="https://w-r-s.github.io/">w-r-s.github.io</a></small>
     </footer>
     <a class="back-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
   </body>

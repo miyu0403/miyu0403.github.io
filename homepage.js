@@ -75,6 +75,41 @@
   trackScroll();
 })();
 
+// Use Busuanzi's site-wide visitor count without loading a third-party script.
+(async () => {
+  const badge = document.querySelector('.visitor-badge');
+  badge.hidden = false;
+  if (location.origin !== 'https://miyu0403.github.io') {
+    badge.title = 'Visitor counting is disabled in previews';
+    return;
+  }
+
+  const headers = { 'x-bsz-referer': location.origin + '/' };
+  try {
+    const id = localStorage.getItem('bsz-id');
+    if (id) headers.Authorization = 'Bearer ' + id;
+  } catch {}
+
+  try {
+    const response = await fetch('https://bsz.iirose.cn/api', {
+      method: 'POST', headers, credentials: 'omit', referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error('Counter unavailable');
+    const { success, data } = await response.json();
+    if (!success || !Number.isSafeInteger(data?.site_uv) || data.site_uv < 0) {
+      throw new Error('Invalid visitor count');
+    }
+    badge.querySelector('span').textContent = data.site_uv.toLocaleString('en-US');
+    const id = response.headers.get('Set-Bsz-Identity');
+    if (id) {
+      try { localStorage.setItem('bsz-id', id); } catch {}
+    }
+  } catch {
+    badge.hidden = true;
+  }
+})();
+
 // Animate only when content enters the viewport. It stays readable without JS.
 if ('IntersectionObserver' in window) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -94,7 +129,7 @@ if ('IntersectionObserver' in window) {
     }
   }, { rootMargin: '0px 0px 24px' });
   const items = document.querySelectorAll(
-    '#about-title, .profile, .bio p, section > h2, .section-heading, .news-item, ' +
+    '#about-title, .profile, .bio > *, section > h2, .section-heading, .news-item, ' +
     '.paper-filters, .publication, .timeline-entry, .honors-list li, .footer-motto'
   );
   // Start above-the-fold elements together, before the first observer callback.
