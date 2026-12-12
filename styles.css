@@ -302,8 +302,9 @@ footer p span::before { content: "·"; margin-inline: 8px; }
 @media (max-width: 700px) {
   :root { --width: min(530px, calc(100% - 40px)); --nav-offset: 88px; }
   .site-header { padding-block: 10px; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; max-width: 580px; }
-  .top-nav { justify-content: space-between; gap: 0; }
-  .top-nav a { padding-inline: 1.1vw; font-size: clamp(11px, 2vw, 13px); }
+  .top-nav { width: min(100%, 380px); justify-self: center; gap: 0; }
+  .top-nav a { flex: 1 0 auto; padding-inline: 4px; font-size: clamp(11px, 3.2vw, 13px); }
+  .top-nav a:is([href="#education"], [href="#honors"]) { display: none; }
   .brand { width: 36px; }
   .theme-toggle { width: 36px; height: 36px; }
   main { margin-top: 10px; }
@@ -347,14 +348,9 @@ footer p span::before { content: "·"; margin-inline: 8px; }
   .brand, .theme-toggle { width: 32px; }
   .theme-toggle { height: 32px; }
   .top-nav { padding: 4px; }
-  .top-nav a { padding-inline: .65vw; font-size: clamp(10px, 2.78vw, 12.5px); }
 }
 @media (max-width: 369px) {
-  .site-header { grid-template-columns: 1fr auto; }
-  .brand { display: none; }
   :root { --width: calc(100% - 32px); }
-  .top-nav a { padding-inline: 2px; }
-  .top-nav { padding: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

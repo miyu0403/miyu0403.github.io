@@ -11,6 +11,7 @@
   nav.prepend(indicator);
 
   let current = 0;
+  let visibleLinks = links;
   let gesture = null;
   let holdTimer;
   let dragFrame = null;
@@ -36,6 +37,8 @@
       current = links.length - 1;
     }
     if (destination !== null) current = destination;
+    // Compact navigation groups the remaining sections under the last visible link.
+    while (current > 0 && !visibleLinks.includes(links[current])) current--;
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -44,6 +47,7 @@
   }
 
   function updateLayout() {
+    visibleLinks = links.filter(link => link.offsetWidth > 0);
     document.documentElement.style.setProperty('--nav-offset', `${header.offsetHeight + 24}px`);
     updateCurrentSection();
   }
@@ -54,6 +58,7 @@
     let nearest = 0;
     let distance = Infinity;
     links.forEach((link, index) => {
+      if (!visibleLinks.includes(link)) return;
       const rect = link.getBoundingClientRect();
       const dx = Math.max(rect.left - x, 0, x - rect.right);
       const dy = Math.max(rect.top - y, 0, y - rect.bottom);
@@ -92,10 +97,10 @@
       top: link.offsetTop,
       width: link.offsetWidth,
       height: link.offsetHeight,
-      minX: Math.min(...links.map(item => item.offsetLeft)),
-      maxX: Math.max(...links.map(item => item.offsetLeft + item.offsetWidth)) - link.offsetWidth,
-      minY: Math.min(...links.map(item => item.offsetTop)),
-      maxY: Math.max(...links.map(item => item.offsetTop + item.offsetHeight)) - link.offsetHeight,
+      minX: Math.min(...visibleLinks.map(item => item.offsetLeft)),
+      maxX: Math.max(...visibleLinks.map(item => item.offsetLeft + item.offsetWidth)) - link.offsetWidth,
+      minY: Math.min(...visibleLinks.map(item => item.offsetTop)),
+      maxY: Math.max(...visibleLinks.map(item => item.offsetTop + item.offsetHeight)) - link.offsetHeight,
     };
     nav.setPointerCapture(gesture.id);
     nav.classList.add('is-dragging');
