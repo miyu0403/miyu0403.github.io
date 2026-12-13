@@ -199,28 +199,38 @@ footer {
   flex-direction: column;
   align-items: center;
   justify-content: end;
-  height: clamp(360px, 33vw, 680px);
+  height: clamp(400px, 36vw, 680px);
   padding-bottom: clamp(24px, 2.5vw, 44px);
-  background: var(--page);
-  color: white;
+  background:
+    radial-gradient(ellipse 45% 40% at 12% 40%, #00cbe51c, transparent),
+    radial-gradient(ellipse 45% 36% at 82% 38%, #9963ff1c, transparent),
+    linear-gradient(transparent, #488bff0d 42%, transparent);
 }
-.aurora {
+.footer-particles {
   position: absolute;
   z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 70%;
-  mask-image: linear-gradient(transparent, #0002 8%, #000b 24%, black 40%);
+  pointer-events: none;
 }
-.footer-motto { text-shadow: 0 2px 18px #03162c; font-size: clamp(35px, 4.5vw, 58px); letter-spacing: -.035em; font-weight: 500; }
-footer p { text-align: center; font-size: 13px; opacity: .8; margin-top: clamp(22px, 3.2vw, 58px); }
+.footer-motto {
+  position: absolute;
+  top: 65%;
+  transform: translateY(-50%);
+  color: var(--heading);
+  text-shadow: 0 0 4px var(--page), 0 0 16px var(--page);
+  font-size: clamp(35px, 4.5vw, 58px);
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+footer p { text-align: center; font-size: 13px; }
 footer p span::before { content: "·"; margin-inline: 8px; }
 footer small { position: absolute; left: clamp(16px, 1.6vw, 32px); bottom: clamp(12px, 1vw, 20px); font-size: 12px; opacity: .8; }
 footer small a { color: inherit; }
 footer small a:focus-visible { outline-color: currentColor; }
-.openai-icon { display: inline-block; margin-inline: 3px; vertical-align: -.25em; filter: brightness(0) invert(1); }
+.openai-icon { display: inline-block; margin-inline: 3px; vertical-align: -.25em; filter: brightness(0); }
+[data-theme=dark] .openai-icon { filter: brightness(0) invert(1); }
 
 /* Motion */
 @keyframes arrive {
@@ -256,46 +266,10 @@ footer small a:focus-visible { outline-color: currentColor; }
   .paper-filters button[aria-pressed=false]:hover { background: color-mix(in srgb, var(--active) 60%, transparent); }
 }
 
-/* Keep the native text, zoom and drag cursors for their respective actions. */
-.cursor-ring { display: none; }
-@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  body { cursor: url("assets/images/pointer.svg") 2 2, auto; }
+@media screen and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body { cursor: url("assets/images/pointer.svg") 3 3, auto; }
   :is(p, h1, h2, h3, time, .honors-list li) { cursor: text; }
-  a, button { cursor: url("assets/images/pointer.svg") 2 2, pointer; }
-  .cursor-ring {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    pointer-events: none;
-    color: #328fc6;
-    transition: translate 90ms ease-out;
-  }
-  [data-theme=dark] .cursor-ring { color: #76e7db; }
-  .cursor-ring::before, .cursor-ring::after {
-    content: "";
-    position: absolute;
-    transition: transform .24s ease-out, opacity .24s, background-color .24s;
-  }
-  .cursor-ring::before {
-    inset: -15px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    opacity: .45;
-  }
-  .cursor-ring::after {
-    inset: -5px;
-    background: currentColor;
-    clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
-    transform: rotate(42deg) translateY(-15px) scale(.7);
-  }
-  .cursor-ring.on-control::before {
-    transform: scale(1.42);
-    background: #65d6e51a;
-    opacity: .8;
-  }
-  .cursor-ring.on-control::after { transform: rotate(120deg) translateY(-21px); }
+  a { cursor: pointer; }
 }
 
 @media (max-width: 1080px) {
@@ -346,8 +320,8 @@ footer small a:focus-visible { outline-color: currentColor; }
   .entry-heading h3 { flex-basis: 100%; }
   .date { margin-bottom: 2px; }
   .honor-date { margin-left: 0; }
-  footer { height: 310px; }
-  .aurora { object-position: 19% center; }
+  footer { height: 350px; }
+  .footer-motto { top: 61%; }
 }
 @media (max-width: 520px) {
   .author-note { display: block; margin-left: 0; }
