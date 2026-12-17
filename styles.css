@@ -166,6 +166,7 @@ h1 span { margin-left: 8px; font: 500 21px "PingFang SC", sans-serif; color: var
 .paper-content h3 { text-wrap: pretty; }
 .paper-content h3 a { color: var(--heading); text-decoration: none; }
 .paper-content h3 a:hover { color: var(--accent); }
+.paper-venue { display: inline-block; margin-left: 6px; padding: 1px 9px; border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--rule)); border-radius: 99px; background: var(--active); color: var(--accent); font-size: 12px; font-weight: 560; line-height: 1.5; letter-spacing: 0; vertical-align: .12em; white-space: nowrap; }
 .authors { margin-top: 5px; color: var(--muted); font-size: 14px; }
 .authors sup { color: var(--accent); font-size: .8em; line-height: 0; }
 .author-note { display: inline-block; margin-left: 8px; color: var(--accent); font-size: 13px; }
